@@ -9,9 +9,13 @@
   }
   .downloadButtonsWrapper {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-large);
     .downloadButton {
+      display: flex;
+      align-items: center;
       align-self: flex-start;
+      gap: var(--spacing-small);
       outline: none;
       border: 0;
       transition: 0.2s all ease-in-out;
