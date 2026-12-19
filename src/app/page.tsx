@@ -32,7 +32,8 @@ import styles from './page.module.css';
 
 const introText = 'The Nepal Red Cross Society is the largest humanitarian organization in Nepal, providing life-saving aid, health services, disaster response, and community support through a vast network of volunteers and local branches as part of the global Red Cross and Red Crescent Movement.';
 const nrcsPlanDescription = 'The 8th Development Plan 2021–2025 is the road map of Nepal Red Cross Society (NRCS) until 2025. Its key purpose is to reduce uncertainty about our future and develop a shared understanding about our engagement approach with the future. Planning means change, therefore, this plan has been guided by strategies related to innovation to bring changes as well. This plan has tried to respond to these basic questions: who it serves and where? Where are we now? Where do we want to go? How will we get there? What does it do? and How well did we do (monitoring and review) it?';
-const nrcsOfficerName = 'Mr. Bipul Neupane';
+// NOTE: Officer card is hidden until the new officer details are available
+const showNrcsOfficer = false;
 const nrcsOfficerTitleOne = 'Director, HV and Communication';
 const nrcsOfficerTitleTwo = 'Information Officer';
 const nrcsOfficerContactNumber = '+977 9741695097';
@@ -199,33 +200,34 @@ export default async function Home() {
                 contentClassName={styles.nrcsOfficerContent}
                 childrenContainerClassName={styles.nrcsOfficerChildren}
             >
-                <div className={styles.officerCard}>
-                    <ImageWrapper
-                        className={styles.profileImage}
-                        src={profileImage}
-                        alt="NRCS IM Officer"
-                    />
-                    <div className={styles.description}>
-                        <Heading size="small">{nrcsOfficerName}</Heading>
-                        <div className={styles.title}>
-                            <span>{nrcsOfficerTitleOne}</span>
-                            <span>{nrcsOfficerTitleTwo}</span>
+                {showNrcsOfficer && (
+                    <div className={styles.officerCard}>
+                        <ImageWrapper
+                            className={styles.profileImage}
+                            src={profileImage}
+                            alt="NRCS IM Officer"
+                        />
+                        <div className={styles.description}>
+                            <div className={styles.title}>
+                                <span>{nrcsOfficerTitleOne}</span>
+                                <span>{nrcsOfficerTitleTwo}</span>
+                            </div>
+                            <Link
+                                className={styles.contactLink}
+                                href={`tel:${nrcsOfficerContactNumber}`}
+                            >
+                                {nrcsOfficerContactNumber}
+                            </Link>
+                            <Link
+                                className={styles.contactLink}
+                                href={`mailto:${nrcsOfficerEmail}`}
+                                target="_blank"
+                            >
+                                {nrcsOfficerEmail}
+                            </Link>
                         </div>
-                        <Link
-                            className={styles.contactLink}
-                            href={`tel:${nrcsOfficerContactNumber}`}
-                        >
-                            {nrcsOfficerContactNumber}
-                        </Link>
-                        <Link
-                            className={styles.contactLink}
-                            href={`mailto:${nrcsOfficerEmail}`}
-                            target="_blank"
-                        >
-                            {nrcsOfficerEmail}
-                        </Link>
                     </div>
-                </div>
+                )}
                 <div className={styles.radioProgram}>
                     <Heading size="large">Radio Programs</Heading>
                     <RadioPrograms radioPrograms={radioPrograms ?? []} />
